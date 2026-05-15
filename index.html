@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Agency Management System</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+<div id="loginScreen" class="login-screen">
+    <form id="loginForm" class="login-box">
+        <div class="logo-icon">🏝️</div>
+
+        <h1>Travel Agency</h1>
+        <p>Login to Management System</p>
+
+        <input
+            type="text"
+            id="loginUsername"
+            placeholder="Username"
+            required
+        >
+
+        <input
+            type="password"
+            id="loginPassword"
+            placeholder="Password"
+            required
+        >
+
+        <button type="submit" class="btn btn-primary">
+            Login
+        </button>
+
+        <span id="loginError"></span>
+    </form>
+</div>
+
+<div class="app">
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">🏝️</div>
+
+            <div>
+                <h2>Travel Agency</h2>
+                <span>Management System</span>
+            </div>
+        </div>
+
+<nav class="nav">
+    <button class="nav-link active" data-page="dashboard">
+        <i class="fa-solid fa-house"></i> Dashboard
+    </button>
+
+    <button class="nav-link" data-page="tours">
+        <i class="fa-solid fa-plane"></i> Tours
+    </button>
+
+    <button class="nav-link" data-page="clients">
+        <i class="fa-solid fa-users"></i> Clients
+    </button>
+
+    <button class="nav-link" data-page="bookings">
+        <i class="fa-solid fa-calendar-days"></i> Bookings
+    </button>
+
+    <button class="nav-link" data-page="reports">
+        <i class="fa-solid fa-chart-column"></i> Reports
+    </button>
+
+    <button class="btn btn-light logout-btn" id="logoutBtn">
+        Logout
+    </button>
+</nav>
+
+    </aside>
+
+    <main class="main">
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="page active">
+
+            <div class="header">
+                <h1>Dashboard</h1>
+                <p>Welcome to Travel Agency Management System</p>
+            </div>
+
+            <div class="cards">
+
+                <div class="card">
+                    <div>
+                        <div class="card-title">Active Tours</div>
+                        <div class="card-value">0</div>
+                    </div>
+
+                    <div class="card-icon blue">
+                        <i class="fa-solid fa-plane"></i>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <div class="card-title">Total Clients</div>
+                        <div class="card-value">0</div>
+                    </div>
+
+                    <div class="card-icon green">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <div class="card-title">Total Bookings</div>
+                        <div class="card-value">0</div>
+                    </div>
+
+                    <div class="card-icon purple">
+                        <i class="fa-solid fa-calendar-days"></i>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <div class="card-title">Revenue</div>
+                        <div class="card-value">$0</div>
+                    </div>
+
+                    <div class="card-icon orange">
+                        <i class="fa-solid fa-arrow-trend-up"></i>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="content-grid">
+
+                <div class="panel">
+                    <h2>Recent Bookings</h2>
+                    <div id="recentBookingsList"></div>
+                </div>
+
+                <div class="panel">
+                    <h2>Quick Actions</h2>
+
+                    <div class="quick-actions">
+
+                        <button class="btn btn-primary go-page" data-page="bookings">
+                            [+] Create New Booking
+                        </button>
+
+                        <button class="btn btn-light go-page" data-page="tours">
+                            Browse Tours →
+                        </button>
+
+                        <button class="btn btn-light go-page" data-page="clients">
+                            Manage Clients
+                        </button>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- TOURS -->
+        <section id="tours" class="page">
+
+            <div class="header">
+                <h1>Tours</h1>
+                <p>Search and manage available tours</p>
+            </div>
+
+            <div class="panel">
+
+                <div class="tours-toolbar">
+
+                    <input
+                        type="text"
+                        id="tourSearch"
+                        placeholder="Search by destination..."
+                    >
+
+                    <select id="countryFilter">
+                        <option value="all">All Countries</option>
+                    </select>
+
+                    <div class="budget-filter">
+
+                        <div class="budget-top">
+                            <span>Max Budget</span>
+                            <span id="budgetValue">$3000</span>
+                        </div>
+
+                        <input
+                            type="range"
+                            id="budgetRange"
+                            min="0"
+                            max="3000"
+                            step="100"
+                            value="3000"
+                        >
+
+                    </div>
+
+                    <button class="btn btn-primary" id="addTourBtn">
+                        + Add Tour
+                    </button>
+
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Destination</th>
+                            <th>Country</th>
+                            <th>Days</th>
+                            <th>Price</th>
+                            <th>Available Places</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="toursTable"></tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- CLIENTS -->
+        <section id="clients" class="page">
+
+            <div class="header">
+                <h1>Clients</h1>
+                <p>Client database</p>
+            </div>
+
+            <div class="panel">
+
+                <div class="clients-top">
+
+                    <button class="btn btn-primary" id="addClientBtn">
+                        + Add Client
+                    </button>
+
+                    <div class="client-search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+
+                        <input
+                            type="text"
+                            id="clientSearch"
+                            placeholder="Search clients by name or email..."
+                        >
+                    </div>
+
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Bookings</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="clientsTable"></tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- BOOKINGS -->
+        <section id="bookings" class="page">
+
+            <div class="header">
+                <h1>New Booking</h1>
+                <p>Create and save a new travel booking</p>
+            </div>
+
+            <div class="panel">
+
+                <form id="bookingForm" class="booking-form">
+
+                    <div class="form-row">
+
+                        <label>
+                            <i class="fa-solid fa-user"></i>
+                            Client
+
+                            <select id="clientSelect" required>
+                                <option value="">Select client</option>
+                            </select>
+                        </label>
+
+                        <label>
+                            <i class="fa-solid fa-plane"></i>
+                            Tour Destination
+
+                            <select id="tourSelect" required>
+                                <option value="">Select tour</option>
+                            </select>
+                        </label>
+
+                    </div>
+
+                    <div class="form-row">
+
+                        <label>
+                            <i class="fa-solid fa-calendar-days"></i>
+                            Start Date
+
+                            <input type="date" id="startDate" required>
+                        </label>
+
+                        <label>
+                            <i class="fa-solid fa-calendar-check"></i>
+                            End Date
+
+                            <input type="date" id="endDate" required>
+                        </label>
+
+                    </div>
+
+                    <label>
+                        Number of People
+
+                        <input
+                            type="number"
+                            id="peopleCount"
+                            min="1"
+                            value="1"
+                            required
+                        >
+                    </label>
+
+                    <label>
+                        Special Requests
+
+                        <textarea
+                            id="specialRequests"
+                            placeholder="Notes..."
+                        ></textarea>
+                    </label>
+
+                    <div class="total-box booking-total">
+                        <span>Total Cost:</span>
+                        <span id="totalCost">$0</span>
+                    </div>
+
+                    <div class="form-actions booking-actions">
+
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fa-solid fa-floppy-disk"></i>
+                            Save
+                        </button>
+
+                        <button type="reset" class="btn btn-light" id="cancelBookingBtn">
+                            <i class="fa-solid fa-xmark"></i>
+                            Cancel
+                        </button>
+
+                    </div>
+
+                </form>
+<div class="bookings-list">
+    <h2>All Bookings</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Client</th>
+                <th>Tour</th>
+                <th>Start Date</th>
+                <th>End Date</th>
+                <th>People</th>
+                <th>Total</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody id="bookingsTable"></tbody>
+    </table>
+</div>
+            </div>
+
+        </section>
+
+        <!-- REPORTS -->
+ <section id="reports" class="page">
+
+    <div class="header">
+        <h1>Reports</h1>
+        <p>Statistics and business insights</p>
+    </div>
+
+    <div class="report-cards">
+
+        <div class="report-card">
+            <div>
+                <h3>Total Revenue</h3>
+                <strong id="reportRevenue">$0</strong>
+                <p id="reportRevenueGrowth">Current data</p>
+            </div>
+            <i class="fa-solid fa-arrow-trend-up"></i>
+        </div>
+
+        <div class="report-card">
+            <div>
+                <h3>Total Bookings</h3>
+                <strong id="reportBookings">0</strong>
+                <p id="reportBookingsGrowth">Current data</p>
+            </div>
+            <i class="fa-solid fa-calendar-check"></i>
+        </div>
+
+        <div class="report-card">
+            <div>
+                <h3>AVG Tour Price</h3>
+                <strong id="reportAvgPrice">$0</strong>
+                <p>All destinations</p>
+            </div>
+            <i class="fa-solid fa-dollar-sign"></i>
+        </div>
+
+    </div>
+
+    <div class="reports-grid">
+
+        <div class="panel">
+            <h2>Revenue Trend</h2>
+            <div id="revenueChart" class="revenue-chart"></div>
+        </div>
+
+        <div class="panel">
+            <h2>Popular Destinations</h2>
+<div id="popularDestinations" class="pie-report"></div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- TOUR MODAL -->
+<div id="tourModal" class="modal">
+
+    <div class="modal-content">
+
+        <h2 id="tourModalTitle">Add Tour</h2>
+
+        <input type="hidden" id="editTourId">
+
+        <input type="text" id="newDestination" placeholder="Destination">
+        <input type="text" id="newCountry" placeholder="Country">
+        <input type="number" id="newDays" placeholder="Days">
+        <input type="number" id="newPrice" placeholder="Price">
+        <input type="number" id="newSeats" placeholder="Available Places">
+
+        <select id="newStatus">
+            <option value="Available">Available</option>
+            <option value="Limited">Limited</option>
+            <option value="Unavailable">Unavailable</option>
+        </select>
+
+        <div class="modal-actions">
+            <button class="btn btn-primary" id="saveTourBtn">
+                Save
+            </button>
+
+            <button class="btn btn-light" id="closeTourModal">
+                Cancel
+            </button>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- CLIENT MODAL -->
+<div id="clientModal" class="modal">
+
+    <div class="modal-content">
+
+        <h2 id="clientModalTitle">Add Client</h2>
+
+        <input type="hidden" id="editClientId">
+
+        <input type="text" id="newClientName" placeholder="Client name">
+        <input type="email" id="newClientEmail" placeholder="Email">
+        <input type="text" id="newClientPhone" placeholder="Phone number">
+
+        <div class="modal-actions">
+            <button class="btn btn-primary" id="saveClientBtn">
+                Save
+            </button>
+
+            <button class="btn btn-light" id="closeClientModal">
+                Cancel
+            </button>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- CLIENT TRIPS MODAL -->
+<div id="clientTripsModal" class="modal">
+
+    <div class="modal-content">
+
+        <h2 id="clientTripsTitle">Client Trips</h2>
+
+        <div id="clientTripsList"></div>
+
+        <div class="modal-actions">
+            <button class="btn btn-light" id="closeClientTripsModal">
+                Close
+            </button>
+        </div>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
